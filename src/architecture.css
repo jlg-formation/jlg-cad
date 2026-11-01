@@ -59,3 +59,18 @@ header .architecture-toolbar .dimension-menu-trigger svg{width:7px;height:5px}
 .reference-tools-menu kbd{white-space:nowrap}
 
 .dimension-tools-menu{max-height:calc(100vh - 110px);overflow-y:auto}.dimension-tools-menu button svg{width:24px;height:24px;flex-shrink:0}.dimension-tools-menu button:last-child{border-top:1px solid #415360;margin-top:4px}
+/* Selection inspector: one label/value grid for appearance and geometry. */
+.sidebar-section[data-section=selection]{--property-label-width:46%}
+.sidebar-section[data-section=selection] .section-label{margin:12px 0 4px;padding:7px 8px;background:#253640;border-radius:3px;color:#d5e1e8;font-size:11px;letter-spacing:.2px;font-weight:600}
+.sidebar-section[data-section=selection] .object-appearance{display:block;min-width:0}
+.sidebar-section[data-section=selection] :is(.object-appearance>label,.object-properties label:not(.text-label),.object-properties .property-row){display:grid;grid-template-columns:minmax(0,var(--property-label-width)) minmax(0,1fr);align-items:center;gap:4px 8px;min-height:34px;margin:0;padding:3px 6px;border:0;border-bottom:1px solid #293740;color:#b9c9d3;font-size:11px;line-height:1.4}
+.sidebar-section[data-section=selection] :is(.object-appearance>label,.object-properties>label):nth-of-type(even){background:#1c2931}
+.sidebar-section[data-section=selection] :is(select,input:not([type=checkbox]),textarea){box-sizing:border-box;min-width:0;width:100%;max-width:none;margin:0;border:1px solid #3b5360;border-radius:3px;background-color:#101c24;color:#dce7ed;padding:5px 7px;font:11px 'DM Sans',sans-serif;font-variant-numeric:tabular-nums;min-height:27px}
+.sidebar-section[data-section=selection] select{appearance:none;padding-right:25px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='m2 2 4 4 4-4' fill='none' stroke='%23c4d7e2' stroke-width='1.6'/%3E%3C/svg%3E");background-position:right 7px center;background-size:12px 8px;background-repeat:no-repeat;cursor:pointer}
+.sidebar-section[data-section=selection] select.property-color-select{background-color:color-mix(in srgb,var(--property-color) 14%,#101c24);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='m2 2 4 4 4-4' fill='none' stroke='%23ffffff' stroke-width='3.6'/%3E%3Cpath d='m2 2 4 4 4-4' fill='none' stroke='%230d1920' stroke-width='1.6'/%3E%3C/svg%3E"),linear-gradient(to left,var(--property-color) 24px,transparent 24px);background-position:right 6px center,0 0;background-size:12px 8px,100% 100%;border-color:color-mix(in srgb,var(--property-color) 45%,#3b5360)}
+.sidebar-section[data-section=selection] select option{background:#17252e;color:#dce7ed}
+.sidebar-section[data-section=selection] .object-appearance>label>:nth-child(n+2){grid-column:2}
+.sidebar-section[data-section=selection] .object-appearance input[type=color]{height:27px;padding:2px;cursor:pointer}
+.sidebar-section[data-section=selection] :is(select,input,textarea):focus-visible{outline:2px solid #9cdbca;outline-offset:1px}
+.sidebar-section[data-section=selection] fieldset:disabled{opacity:.6}
+@media(forced-colors:active){.sidebar-section[data-section=selection] select{appearance:auto;background-image:none!important}}

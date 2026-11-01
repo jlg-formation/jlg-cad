@@ -66,7 +66,7 @@ test('clipboard does not merge identically named layers with different print pro
 });
 test('compact layer selector and object editor expose inherited properties',()=>{
  const doc=documentOf('x',[line]);const html=renderToStaticMarkup(<ObjectAppearance doc={doc} shape={line} onChange={()=>{}}/>);
- expect(html).toContain('Calque de l’objet');expect(html).toContain('Du calque');expect(html).toContain('Source de l’épaisseur');
+ expect(html).toContain('Calque de l’objet');expect(html).toContain('du calque');expect(html).toContain('Source de l’épaisseur');
  expect(renderToStaticMarkup(<LayerSelect doc={doc} value="epais" onChange={()=>{}}/>)).toContain('Calque courant');
 });
 test('geometry reconstruction and joining arcs preserve inheritance and individual exceptions',()=>{

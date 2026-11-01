@@ -151,6 +151,8 @@
   "distance": "distance",
   "Dimensions du rectangle": "Rectangle dimensions",
   "Dimensions": "Dimensions",
+  "Tab : saisir les dimensions · Entrée : valider": "Tab: enter dimensions · Enter: confirm",
+  "Cliquez le second coin · Tab : saisir les dimensions.": "Click the opposite corner · Tab: enter dimensions.",
   "Tab : suivant · Entrée : valider": "Tab: next · Enter: confirm",
   "Dézoomer": "Zoom out",
   "Zoomer": "Zoom in",
@@ -736,5 +738,13 @@
   "Le contour se croise ou se touche en dehors de ses extrémités.": "The boundary crosses or touches itself away from its endpoints.",
   "Le contour contient des segments superposés.": "The boundary contains overlapping segments.",
   "Le contour contient des arcs superposés.": "The boundary contains overlapping arcs.",
-  "Le contour doit délimiter une surface non nulle.": "The boundary must enclose a nonzero area."
+  "Le contour doit délimiter une surface non nulle.": "The boundary must enclose a nonzero area.",
+  "Menu contextuel de la présentation": "Layout context menu",
+  "Renommer la présentation": "Rename layout",
+  "Renommer…": "Rename…",
+  "Renommer": "Rename",
+  "Dupliquer": "Duplicate",
+  "Supprimer": "Delete",
+  "Supprimer cette présentation et tout son contenu ?": "Delete this layout and all its contents?",
+  "Exporter en PDF…": "Export as PDF…"
 }

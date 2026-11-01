@@ -44,3 +44,30 @@ test('perpendicular snaps also use straight rectangle and polyline edges',()=>{
  const polyline:Shape={...line,type:'polyline',closed:false,nodes:[{p:line.a},{p:line.b}]};
  expect(snapPoint({x:20,y:1},[polyline],5,kinds,{x:20,y:30})?.point).toEqual({x:20,y:0});
 });
+
+test('nearest snaps anywhere on contours after all enabled remarkable points',()=>{
+ const kinds=['Extrémité','Milieu','Intersection','Au plus proche'] as const;
+ expect(snapPoint({x:3,y:1},[line],8,kinds)?.kind).toBe('Extrémité');
+ expect(snapPoint({x:47,y:1},[line],8,kinds)?.kind).toBe('Milieu');
+ const crossing:Shape={...line,id:'cross',a:{x:23,y:-50},b:{x:23,y:50}};
+ expect(snapPoint({x:26,y:1},[line,crossing],8,kinds)?.kind).toBe('Intersection');
+ expect(snapPoint({x:23,y:1},[line],8,kinds)).toEqual({point:{x:23,y:0},kind:'Au plus proche'});
+ expect(snapPoint({x:23,y:9},[line],8,kinds)).toBeNull();
+ expect(snapPoint({x:23,y:1},[line],8,['Extrémité','Milieu'])).toBeNull();
+ const circle:Shape={...line,type:'circle'};
+ const p={x:61,y:82},hit=snapPoint(p,[circle],8,['Au plus proche'])!;
+ expect(hit.kind).toBe('Au plus proche');
+ expect(distance(circle.a,hit.point)).toBeCloseTo(100,8);
+ expect(hit.point.x/hit.point.y).toBeCloseTo(p.x/p.y,8);
+ const rect:Shape={...line,type:'rect',b:{x:100,y:80}};
+ expect(snapPoint({x:1,y:23},[rect],8,['Au plus proche'])?.point).toEqual({x:0,y:23});
+});
+
+test('nearest uses the same screen tolerance at every zoom and chooses the closest contour',()=>{
+ for(const scale of [.1,1,10]){
+  expect(snapPoint({x:23,y:7/scale},[line],8/scale,['Au plus proche'])?.kind).toBe('Au plus proche');
+  expect(snapPoint({x:23,y:9/scale},[line],8/scale,['Au plus proche'])).toBeNull();
+ }
+ const other:Shape={...line,id:'other',a:{x:0,y:5},b:{x:100,y:5}};
+ expect(snapPoint({x:23,y:4},[line,other],8,['Au plus proche'])?.point).toEqual({x:23,y:5});
+});

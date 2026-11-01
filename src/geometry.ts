@@ -363,11 +363,12 @@ export function arcCubics(s:Extract<Segment,{kind:'arc'}>):Extract<Segment,{kind
  for(let i=0;i<count;i++){const a=at(s,i/count),b=at(s,(i+1)/count),start=s.start+s.sweep*i/count,end=s.start+s.sweep*(i+1)/count,k=4/3*Math.tan((end-start)/4)*s.radius;out.push({kind:'cubic',a,b,c1:add(a,{x:-Math.sin(start)*k,y:Math.cos(start)*k}),c2:sub(b,{x:-Math.sin(end)*k,y:Math.cos(end)*k})});}return out;
 }
 
-export type Snap = {point:Point;kind:'Extrémité'|'Milieu'|'Centre'|'Intersection'|'Perpendiculaire'|'Alignement des cotations'};
-export function snapPoint(p:Point,shapes:Shape[],tolerance:number,kinds:readonly Snap['kind'][]=['Extrémité','Milieu','Centre','Intersection'],perpendicularFrom?:Point):Snap|null {
- const candidates:Snap[]=[],nearby:Segment[]=[],perpendicular:Snap[]=[];
+export type Snap = {point:Point;kind:'Extrémité'|'Milieu'|'Centre'|'Intersection'|'Perpendiculaire'|'Alignement des cotations'|'Au plus proche'};
+export function snapPoint(p:Point,shapes:Shape[],tolerance:number,kinds:readonly Snap['kind'][]=['Extrémité','Milieu','Centre','Intersection','Au plus proche'],perpendicularFrom?:Point):Snap|null {
+ const candidates:Snap[]=[],nearby:Segment[]=[],perpendicular:Snap[]=[],nearest:Snap[]=[];
  for(const shape of shapes){if(shape.type==='dimension'||shape.type==='hatch'||shape.type==='reference')continue;if(shape.type==='circle')candidates.push({point:shape.a,kind:'Centre'});
    for(const s of segments(shape)){
+    if(kinds.includes('Au plus proche')){const point=closestSegment(p,s).point;if(distance(point,p)<=tolerance)nearest.push({point,kind:'Au plus proche'});}
     if(perpendicularFrom&&kinds.includes('Perpendiculaire')&&s.kind==='line'){
      const direction=sub(s.b,s.a),squared=dot(direction,direction);
      if(squared>EPS*EPS){const t=dot(sub(perpendicularFrom,s.a),direction)/squared,point=at(s,t);
@@ -380,7 +381,7 @@ export function snapPoint(p:Point,shapes:Shape[],tolerance:number,kinds:readonly
  // Prefer the exact tangent radius over a nearby midpoint or endpoint.
  if(perpendicular.length)return perpendicular.sort((a,b)=>distance(a.point,p)-distance(b.point,p))[0];
  for(let i=0;i<nearby.length;i++)for(let j=i+1;j<nearby.length;j++)for(const point of intersections(nearby[i],nearby[j]))candidates.push({point,kind:'Intersection'});
- return candidates.filter(c=>kinds.includes(c.kind)&&distance(c.point,p)<=tolerance).sort((a,b)=>distance(a.point,p)-distance(b.point,p)||(a.kind==='Intersection'?-1:1))[0]||null;
+ return candidates.filter(c=>kinds.includes(c.kind)&&distance(c.point,p)<=tolerance).sort((a,b)=>distance(a.point,p)-distance(b.point,p)||(a.kind==='Intersection'?-1:1))[0]||nearest.sort((a,b)=>distance(a.point,p)-distance(b.point,p))[0]||null;
 }
 export function constrainedEnd(start:Point,p:Point,length:string,angle:string,ortho:boolean,polar:number,objectSnap=false):Point {
  if(objectSnap&&!length.trim()&&!angle.trim())return p;

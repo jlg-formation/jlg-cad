@@ -13,7 +13,7 @@ export const commandNames:Record<string,readonly [string,string]>={
  imageattach:['ATTACHERIMAGE','IMAGEATTACH'],pdfattach:['ATTACHERPDF','PDFATTACH'],references:['REFERENCES','EXTERNALREFERENCES'],
  block:['BLOC','BLOCK'],insert:['INSERER','INSERT'],explode:['DECOMPOS','EXPLODE'],bedit:['MODIFBLOC','BEDIT'],bclose:['FERMERBLOC','BCLOSE'],
  line:['LIGNE','LINE'],polyline:['POLYLIGNE','PLINE'],rect:['RECTANGLE','RECTANG'],circle:['CERCLE','CIRCLE'],arc:['ARC','ARC'],bezier:['BÉZIER','BEZIER'],
- move:['DÉPLACER','MOVE'],copy:['COPIER','COPY'],offset:['DÉCALER','OFFSET'],trim:['AJUSTER','TRIM'],extend:['PROLONGER','EXTEND'],scale:['ECHELLE','SCALE'],rotate:['ROTATION','ROTATE'],mirror:['MIROIR','MIRROR'],join:['JOINDRE','JOIN'],fillet:['RACCORD','FILLET'],
+ move:['DÉPLACER','MOVE'],copy:['COPIER','COPY'],offset:['DÉCALER','OFFSET'],trim:['AJUSTER','TRIM'],extend:['PROLONGER','EXTEND'],scale:['ECHELLE','SCALE'],rotate:['ROTATION','ROTATE'],mirror:['MIROIR','MIRROR'],boundary:['CONTOUR','BOUNDARY'],join:['JOINDRE','JOIN'],fillet:['RACCORD','FILLET'],
  delete:['EFFACER','ERASE'],undo:['ANNULER','UNDO'],redo:['RÉTABLIR','REDO'],pan:['PANORAMIQUE','PAN'],zoom:['ZOOM','ZOOM'],select:['SÉLECTION','SELECT'],
 alignedDimension:['COTALIGNEE','DIMALIGNED'],angularDimension:['COTANGULAIRE','DIMANGULAR'],arcDimension:['COTARC','DIMARC'],radius:['COTRAYON','DIMRADIUS'],ordinate:['COTORDONNEE','DIMORDINATE'],jogged:['COTRACCOURCI','DIMJOGGED'],
  hatch:['HACHURES','HATCH'],dimension:['COTATION','DIMENSION'],linearDimension:['COTLIN','DIMLINEAR'],diameter:['COTDIA','DIMDIAMETER'],measure:['DISTANCE','DIST'],text:['TEXTE','TEXT'],viewport:['FENÊTRE','VIEWPORT'],

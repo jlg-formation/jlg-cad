@@ -1,3 +1,4 @@
+import {viewportContour} from './viewports';
 import {appearance,linePatterns,printable} from './layers';
 import {printReference} from './reference-print';
 import {orderDrawing} from './references';
@@ -49,11 +50,11 @@ export function createPdf(drawing: Drawing, layouts: Layout[],displayUnit:'m'|'c
     for(const item of ordered) {
       if(!printable(item,drawing.layers))continue;
       if(item.type!=='viewport'){if(drawing.layers.find(l=>l.id===(item.layerId||'0'))?.visible!==false)draw(item);continue;}
-      const r=bounds(item);
-      pdf.saveGraphicsState();pdf.rect(r.x,r.y,r.width,r.height,null);pdf.clip();pdf.discardPath();
+      const ps=viewportContour(item),frame=()=>item.contour?pdf.path([{op:'m',c:[ps[0].x,ps[0].y]},...ps.slice(1).map(p=>({op:'l',c:[p.x,p.y]})),{op:'h',c:[]}]):pdf.rect(Math.min(item.a.x,item.b.x),Math.min(item.a.y,item.b.y),Math.abs(item.b.x-item.a.x),Math.abs(item.b.y-item.a.y),null);
+      pdf.saveGraphicsState();frame();pdf.clip();pdf.discardPath();
       for(const s of orderDrawing(visibleShapes(drawing))){draw(mapItem(s,p=>modelToPaper(p,item),1/item.denominator),s.type==='dimension'?dimensionGeometry(s,displayUnit).text:undefined);}
       pdf.restoreGraphicsState();
-      if(item.printBorder){const style=appearance(item,drawing.layers);pdf.saveGraphicsState();pdf.setGState(new GState({opacity:1-style.transparency/100,'stroke-opacity':1-style.transparency/100}));pdf.setDrawColor(layout.monochrome?'#17242a':style.color);pdf.setLineWidth(style.lineweight);pdf.setLineDashPattern(linePatterns[style.linetype],0);pdf.rect(r.x,r.y,r.width,r.height,'S');pdf.restoreGraphicsState();}
+      if(item.printBorder){const style=appearance(item,drawing.layers);pdf.saveGraphicsState();pdf.setGState(new GState({opacity:1-style.transparency/100,'stroke-opacity':1-style.transparency/100}));pdf.setDrawColor(layout.monochrome?'#17242a':style.color);pdf.setLineWidth(style.lineweight);pdf.setLineDashPattern(linePatterns[style.linetype],0);frame();pdf.stroke();pdf.restoreGraphicsState();}
     }
     pdf.restoreGraphicsState();
   }

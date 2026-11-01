@@ -145,3 +145,5 @@ export const InsertBlockIcon = icon('insert-block', <><path d="m3 10 6-3 6 3v8l-
 export const EditBlockIcon = icon('edit-block', <><path d="m3 7 6-3 6 3v9l-6 3-6-3Z"/><path d="m3 7 6 3 6-3M9 10v9" stroke={blue}/><path d="m12 18 7-10 3 2-7 10-4 2Z" stroke={gold}/></>);
 export const ExplodeBlockIcon = icon('explode-block', <><path d="m3 7 5-3 4 2M3 7v6m0-6 5 3M16 4l5 3v6m-5-3 5-3M5 18l6 3 6-3m-6-3v6" stroke={blue}/><path d="m9 11-3 3m9-3 3 3M12 7v4" stroke={gold}/><Grip x={3} y={7}/><Grip x={21} y={7}/><Grip x={11} y={21}/></>);
 export const CloseBlockIcon = icon('close-block', <><path d="M3 4h13v16H3Z" stroke={blue}/><path d="M8 12h13m-4-4 4 4-4 4" stroke={gold}/></>);
+
+export const BoundaryIcon = icon('boundary', <><path d="M4 4h10l6 7-5 9H4Z" strokeDasharray="3 2"/><path d="M7 7h6l4 5-4 5H7Z" stroke={blue}/></>);

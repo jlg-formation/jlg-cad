@@ -1,3 +1,4 @@
+import {viewportContains} from './viewports';
 import type {BaseShape,Dimension,DimensionReference,Layout,Point,Shape,Viewport} from './model';
 import {bounds,modelToPaper,paperToModel} from './model';
 import {add,sub,mul,distance,segments,closestSegment,intersections,mapItem,snapPoint,nearestPart,parseAngle,at,type Snap} from './geometry';
@@ -8,7 +9,7 @@ export type PaperDimensionTool=typeof paperDimensionTools[number];
 export const isPaperDimensionTool=(tool:string):tool is PaperDimensionTool=>paperDimensionTools.includes(tool as PaperDimensionTool);
 export type PaperDimensionSession={viewportId:string;points:Point[];sourceId?:string;sweep?:number;angleSources?:NonNullable<Dimension['angleSources']>};
 export type PaperDimensionSettings=DimensionOptions&{height:number;angularMode:'lines'|'points'};
-export function containsPaperPoint(v:Viewport,p:Point){const b=bounds(v);return p.x>=b.x&&p.y>=b.y&&p.x<=b.x+b.width&&p.y<=b.y+b.height;}
+export const containsPaperPoint=viewportContains;
 export function dimensionViewport(layout:Layout,p:Point,session?:PaperDimensionSession|null):Viewport|undefined{
  if(session)return layout.items.find((s):s is Viewport=>s.type==='viewport'&&s.id===session.viewportId);
  return [...layout.items].reverse().find((s):s is Viewport=>s.type==='viewport'&&containsPaperPoint(s,p));

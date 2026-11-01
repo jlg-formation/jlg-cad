@@ -30,7 +30,7 @@ export function ToolHeading({tool}:{tool:HelpState['tool']}){
 
 export function ToolHelp({state,shortcut}:{state:HelpState;shortcut:(id:string)=>string}){
  const help=toolHelp(state,getLanguage());
- const count=state.tool==='hatch'?state.hatchCount:state.tool==='select'||state.tool==='join'||state.tool==='move'||state.tool==='copy'?state.selection:undefined;
+ const count=state.tool==='hatch'?state.hatchCount:state.tool==='select'||state.tool==='boundary'||state.tool==='join'||state.tool==='move'||state.tool==='copy'?state.selection:undefined;
  return <section className="tool-help" aria-label={t('Aide de l’outil')}>
   <p className="tool-description">{help.description}</p>
   <p className="tool-instruction" role="status" aria-live="polite" aria-atomic="true">{help.instruction}</p>

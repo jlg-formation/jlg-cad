@@ -278,6 +278,7 @@ export function offsetShape(shape:Shape,amount:number,side:Point,tolerance=.1):S
 
 export function mapItem<T extends PaperItem>(shape:T,fn:(p:Point)=>Point,scale=1,flip=false):T {
  const common={...shape,a:fn(shape.a),b:fn(shape.b)};
+ if(shape.type==='viewport'&&shape.contour)return {...common,contour:shape.contour.map(fn)} as T;
  if(shape.type==='reference')return {...common,c:fn(shape.c)} as T;
  if(shape.type==='block')return {...common,yAxis:fn(shape.yAxis),entities:shape.entities.map(s=>mapItem(s,fn,scale,flip))} as T;
  if(shape.type==='arc')return {...common,bulge:shape.bulge*(flip?-1:1)} as T;

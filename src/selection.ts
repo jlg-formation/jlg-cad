@@ -1,3 +1,4 @@
+import {viewportContour} from './viewports';
 import {hatchContains} from './hatch';
 import {type PaperItem,type Point,textCorners} from './model';
 import {at,closestSegment,distance,intersections,segments,type Segment} from './geometry';
@@ -63,7 +64,7 @@ export function validLasso(polygon:Point[]):boolean {
  return true;
 }
 export function selectionSegments(item:PaperItem):Segment[]{
- if(item.type==='viewport')return segments({...item,type:'rect'});
+ if(item.type==='viewport')return edges(viewportContour(item));
  if(item.type==='text')return edges(textCorners(item));
  return segments(item);
 }

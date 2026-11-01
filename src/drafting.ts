@@ -57,6 +57,7 @@ export const draftingCommands=[
  {id:'rotate',name:'ROTATE',label:'Rotation',aliases:['RO','ROTATION']},
  {id:'mirror',name:'MIRROR',label:'Miroir',aliases:['MI','MIROIR']},
  {id:'measure',name:'DIST',label:'Mesurer',aliases:['DI','MESURER']},
+ {id:'boundary',name:'BOUNDARY',label:'Créer un contour fermé',aliases:['CONTOUR','BO']},
  {id:'join',name:'JOIN',label:'Joindre',aliases:['J','JOINDRE']},
  {id:'fillet',name:'FILLET',label:'Raccord',aliases:['RACCORD','RACCORDER']},
  {id:'text',name:'TEXT',label:'Texte papier',aliases:['T','TEXTE']},

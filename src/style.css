@@ -53,7 +53,9 @@ footer .layout-tab-strip button:hover{background:#35434f;color:#edf3f6}
 footer .layout-tab-strip button.current{--tab-height:28px;padding-left:14px;padding-right:14px;background:var(--cad-tab-active-background);color:#f1f5f7;font-weight:600;box-shadow:var(--cad-tab-active-shadow)}
 footer .layout-tab-strip button.current:hover{filter:brightness(1.06)}
 footer .layout-tab-strip button:focus-visible{outline-offset:-3px}
-footer .layout-tab-strip button.add-layout{width:28px;min-width:28px;max-width:28px;padding:0;margin-left:2px}
+/* Compact add tab shares the inactive tabs' contour, fill and top highlight. */
+footer .layout-tab-strip button.add-layout{--cad-icon-blue:currentColor;width:32px;min-width:32px;max-width:32px;display:inline-flex;padding:0;margin-left:2px;color:#f1f5f7}
+footer .layout-tab-strip button.add-layout:focus-visible{outline:1px solid #b8c5ce;outline-offset:-3px}
 
 .zoom-window-preview{position:absolute;pointer-events:none;z-index:4;border:1px dashed #78cdbb;background:#78cdbb18}
 

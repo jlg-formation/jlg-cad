@@ -1,5 +1,9 @@
 import type {Point} from './model';
 export type NavigationView={x:number;y:number;scale:number};
+// Preserve a drawing point while changing the view used by screen-space gestures.
+export function reprojectScreenPoint(point:Point,from:NavigationView,to:NavigationView):Point{
+ return {x:to.x+(point.x-from.x)*to.scale/from.scale,y:to.y+(point.y-from.y)*to.scale/from.scale};
+}
 export function createLiveNavigation(){
  let latest:{key:string;view:NavigationView}|null=null;
  return{

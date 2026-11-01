@@ -6,6 +6,22 @@ import type {Shape,PathShape} from '../src/model';
 const line:Shape={id:'l',type:'line',a:{x:0,y:0},b:{x:100,y:0},color:'#fff'};
 const path:PathShape={...line,type:'polyline',b:{x:100,y:100},closed:false,nodes:[{p:{x:0,y:0}},{p:{x:100,y:0}},{p:{x:100,y:100}}]};
 describe('Poignées de modification',()=>{
+ test('les quatre poignées du cercle fixent le rayon sur un snap sans déplacer le centre',()=>{
+  const circle:Shape={...line,type:'circle',a:{x:25,y:30},b:{x:35,y:30}};
+  for(const grip of objectGrips(circle).filter(g=>g.kind==='radius')){
+   const center=gripLengthOrigin(circle,grip.key)!;
+   expect(center).toEqual(circle.a);
+   const snap=snapPoint({x:26,y:1},[line],5,['Perpendiculaire'],center)!;
+   const edited=moveGrip(circle,grip.key,snap.point);
+   expect(edited.a).toEqual(circle.a);
+   expect(edited.b).toEqual({x:25,y:0});
+   expect(distance(edited.a,edited.b)).toBeCloseTo(30);
+   const endpoint=snapPoint({x:99,y:1},[line],5,['Extrémité'])!;
+   expect(moveGrip(circle,grip.key,endpoint.point).b).toEqual(line.b);
+   expect(()=>moveGrip(circle,grip.key,center)).toThrow();
+  }
+  expect(circle.b).toEqual({x:35,y:30});
+ });
  test('une longueur saisie est la longueur totale depuis le point fixe, pour les deux extrémités',()=>{
   for(const key of ['vertex-0','vertex-1']){
    const fixed=gripLengthOrigin(line,key)!;

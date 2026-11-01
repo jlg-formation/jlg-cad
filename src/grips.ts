@@ -5,6 +5,7 @@ import {add,sub,distance,dot,at,segments,translateItem,threePointArc,moveNode,sy
 export type Grip={key:string;point:Point;kind:'vertex'|'segment'|'center'|'radius'|'control';index:number;angle?:number};
 // Interior vertices use the incoming segment; the first open vertex uses the outgoing one.
 export function gripLengthOrigin(s:PaperItem,key:string):Point|undefined{
+ if(s.type==='circle'&&key.startsWith('radius-'))return s.a;
  if(s.type==='line')return key==='vertex-0'?s.b:key==='vertex-1'?s.a:undefined;
  if(s.type!=='polyline')return undefined;
  if(key.startsWith('segment-'))return objectGrips(s).find(g=>g.key===key)?.point;

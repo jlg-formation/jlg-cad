@@ -4,7 +4,7 @@ import type {Settings} from './architecture';
 import type {Snap} from './geometry';
 import {statusTooltip,type Bindings} from './shortcuts';
 
-export const objectSnapKinds:Snap['kind'][]=['Extrémité','Milieu','Centre','Intersection','Alignement des cotations'];
+export const objectSnapKinds:Snap['kind'][]=['Extrémité','Milieu','Centre','Intersection','Perpendiculaire','Alignement des cotations'];
 export function StatusPrecision({bindings,settings,setSettings,kinds,setKinds}:{bindings:Bindings;settings:Settings;setSettings:React.Dispatch<React.SetStateAction<Settings>>;kinds:Snap['kind'][];setKinds:React.Dispatch<React.SetStateAction<Snap['kind'][]>>}){
  const [menu,setMenu]=useState<'osnap'|'polar'|null>(null),root=useRef<HTMLDivElement>(null);
  useEffect(()=>{

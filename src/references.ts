@@ -4,7 +4,6 @@ export type ReferencePage={page:number;width:number;height:number;pixelWidth:num
 export type ReferenceSource={id:string;name:string;kind:'image'|'pdf';data:string;pages:ReferencePage[];loaded:boolean};
 // a is the visual top left; b and c define the two oriented image axes.
 export type ReferenceShape=BaseShape&{type:'reference';sourceId:string;page:number;c:Point;visible:boolean;frame:0|1|2;fade:number;contrast:number;brightness:number;monochrome:boolean;transparent:boolean;clip?:Point[];clipEnabled:boolean;front:boolean;pdfSnap:boolean};
-export const referencePreferenceKey='jlg-cad-transmission-skip-warning';
 export const maxReferenceBytes=20_000_000;
 export function referencePoint(s:ReferenceShape,p:Point):Point{return{x:s.a.x+(s.b.x-s.a.x)*p.x+(s.c.x-s.a.x)*p.y,y:s.a.y+(s.b.y-s.a.y)*p.x+(s.c.y-s.a.y)*p.y};}
 export function referenceLocal(s:ReferenceShape,p:Point):Point{const x={x:s.b.x-s.a.x,y:s.b.y-s.a.y},y={x:s.c.x-s.a.x,y:s.c.y-s.a.y},d=x.x*y.y-x.y*y.x;return{x:((p.x-s.a.x)*y.y-(p.y-s.a.y)*y.x)/d,y:(x.x*(p.y-s.a.y)-x.y*(p.x-s.a.x))/d};}

@@ -4,7 +4,7 @@ import {renderToStaticMarkup} from 'react-dom/server';
 import {unzipSync,strFromU8} from 'fflate';
 import {documentOf,parseDrawing,newLayout,bounds,toDxf,type Drawing} from '../src/model';
 import {makeReference,referenceSize,referenceLocal,referencePoint,referenceCorners,validReferenceClip,referenceSnap,orderDrawing,detachReference,replaceReference,type ReferenceSource,type ReferenceShape} from '../src/references';
-import {transmitDrawing} from '../src/transmission';
+import {prepareTransmission,transmitDrawing} from '../src/transmission';
 import {mapItem,rotateShape,translateItem,snapPoint,offsetShape} from '../src/geometry';
 import {objectGrips,moveGrip} from '../src/grips';
 import {scaleSelection} from '../src/scale';
@@ -68,6 +68,19 @@ test('ZIP includes unchanged sources with safe collision-free relative paths and
  const handles=items.filter(e=>e.type!=='SECTION'&&e.type!=='ENDSEC').flatMap(e=>e.values.filter(v=>v[0]===5).map(v=>v[1]));expect(new Set(handles).size).toBe(handles.length);
  for(const e of items.filter(e=>e.type==='IMAGE')){expect(items.some(d=>d.type==='IMAGEDEF'&&value(d,5)===value(e,340))).toBe(true);expect(items.some(d=>d.type==='IMAGEDEF_REACTOR'&&value(d,5)===value(e,360))).toBe(true);}
  expect(()=>toDxf(d.shapes)).toThrow();expect(toDxf([])).toContain('AC1018');
+});
+test('ZIP review lists the exact paths that confirmation packages, including hidden originals',()=>{
+ const d=drawing(),hidden={...source,id:'hidden',name:'PLAN.PNG',loaded:false},paperOnly={...source,id:'paper',name:'papier.png'};
+ d.references!.push(hidden,paperOnly);
+ d.shapes.push({...image(),id:'hidden',sourceId:hidden.id,visible:false});
+ d.layouts=[{...newLayout('l','L'),items:[{...image(),id:'paper',sourceId:paperOnly.id}]}];
+ const review=prepareTransmission(d);
+ expect(review.files).toEqual(['Eglise.dxf','references/plan.png','references/PLAN_2.png','transmission.txt']);
+ d.name='Autre dessin';
+ d.references=[]; // Confirmation uses the drawing that was reviewed.
+ const result=review.createZip();
+ expect(result.name).toBe('Eglise.zip');
+ expect(Object.keys(unzipSync(result.bytes))).toEqual(review.files);
 });
 test('DXF image uses bottom-left insertion, pixel axes, clip and display flags; unloaded sources are still packaged',()=>{
  const d=drawing(),s={...image(),clipEnabled:true,clip:[{x:0,y:0},{x:.5,y:0},{x:.5,y:1},{x:0,y:1}],fade:30};d.shapes=[s];d.references=[{...source,loaded:false}];
